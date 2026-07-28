@@ -1,0 +1,28 @@
+# Session log
+
+Newest first. Every working session appends: date, who/what context, what
+changed, what's next. This file + ROADMAP is how a fresh session catches up.
+
+---
+
+## 2026-07-28 — Stage 0 scaffold (initial session)
+
+Scaffolded the entire spine from scratch after the vision conversation
+(captured in docs/VISION.md):
+
+- SvelteKit (Svelte 5, TS) + tokens in `src/app.css`, shell with Today/Work/Money
+- Generative UI contract: `src/lib/ui/` (zod schema, registry with clientSafe,
+  recursive renderer, 7 starter components)
+- Supabase migration `20260728000001_core.sql`: full core schema + RLS + realtime
+- Today queue with keyboard nav, approve/dismiss/answer API routes
+- Rooms: `/room/[token]` server-rendered, clientSafe, event capture endpoint
+- Modal package `agents/`: consume_jobs poller, daily_brief stub, OpenRouter
+  gateway (tiers), ui.py builders
+- Demo mode throughout — `npm run dev` with zero env shows seeded Today queue
+  and `/room/demo`
+- Docs layer: CLAUDE.md, VISION, ARCHITECTURE, ROADMAP, DESIGN, DECISIONS
+
+**Next (in order):** create Supabase project + apply migration + `.env`;
+deploy Modal + secrets; then auth, realtime on Today, Vercel deploy — see
+Stage 0 unchecked boxes in ROADMAP.md. Frontend collaborator can start
+immediately in demo mode (see docs/DESIGN.md).
