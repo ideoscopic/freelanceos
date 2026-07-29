@@ -7,6 +7,19 @@ a fixed component vocabulary, never HTML. Clients interact through tokenized
 **rooms**. Full thesis: `docs/VISION.md`. Stack and data flow:
 `docs/ARCHITECTURE.md`.
 
+## Mode — resolve this FIRST, before any work
+
+Different collaborators run Claude Code against this repo in different roles.
+The role lives in `.mode` in the repo root (gitignored, one word):
+
+- `admin` → follow `docs/modes/ADMIN.md` (full access — schema, agents, contracts)
+- `frontend` → follow `docs/modes/FRONTEND.md` (UI/design scope; backend needs
+  become GitHub issues; teach repo patterns as you go)
+
+If `.mode` is missing, ask the user which role they're in, write the file, and
+continue in that mode. Never edit outside your mode's boundaries — frontend
+mode requests backend changes via `gh issue create --label backend`.
+
 ## Session workflow (read this, then work)
 
 This repo is built session by session, possibly by different people with
@@ -59,7 +72,9 @@ fresh Claude Code contexts. The docs are the shared memory:
 
 ## People
 
-- Repo owner: product direction, backend, agents.
-- Frontend/design collaborator: owns `docs/DESIGN.md`, `src/app.css`, and the
-  component vocabulary's look — coordinate vocabulary *changes* (schema/registry)
-  with them rather than restyling ad hoc.
+- Repo owner (`admin` mode): product direction, backend, agents, contract
+  reviews, `backend` issue triage.
+- Frontend/design collaborator (`frontend` mode): owns `docs/DESIGN.md`,
+  `src/app.css`, and the component vocabulary's look. Vocabulary *changes*
+  (schema/registry) go through PRs with admin review — `clientSafe` is
+  admin-only.

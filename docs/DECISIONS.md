@@ -40,3 +40,10 @@ openrouter.ai/models at deploy time.
 **D9 — Stage 0 is single-user behind service-role server routes; Supabase Auth before any multi-user deploy.**
 *2026-07-28.* Ship the loop first. RLS policies already written, so auth is
 additive, not a migration.
+
+**D10 — Collaborator roles via a gitignored `.mode` file + docs/modes/.**
+*2026-07-28.* Claude Code sessions resolve their role first: `admin` (full
+access) or `frontend` (UI scope; backend needs become GitHub issues labeled
+`backend`; vocabulary changes via PR; `clientSafe` admin-only). Boundaries are
+convention enforced by CLAUDE.md, not tooling — revisit with permission rules
+in `.claude/settings.local.json` if drift happens.

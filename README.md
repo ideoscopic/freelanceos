@@ -29,8 +29,13 @@ No env needed: demo mode shows the Today queue at `/` and a client room at
 ## Working on this repo (humans + Claude Code)
 
 This project is built session by session, by different people running Claude
-Code (or working by hand). The shared memory is in the repo, not in anyone's
-head:
+Code (or working by hand). First time here, tell Claude Code your role — it
+writes a gitignored `.mode` file (`admin` or `frontend`) and behaves
+accordingly: frontend mode sticks to UI/design, prototypes against demo data,
+and turns backend needs into GitHub issues (`backend` label); admin mode has
+full access and triages those issues. Details: `docs/modes/`.
+
+The shared memory is in the repo, not in anyone's head:
 
 - `CLAUDE.md` — conventions + hard rules; Claude Code loads it automatically
 - `docs/ROADMAP.md` — staged checklists; the current stage is the backlog

@@ -25,3 +25,6 @@ vite.config.ts.timestamp-*
 # Python (agents/)
 __pycache__/
 agents/.venv/
+
+# Per-person Claude Code role (see CLAUDE.md "Mode")
+.mode
