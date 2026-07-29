@@ -16,6 +16,29 @@ look and feel, and as a learner on this repo's backend and conventions.
 - **Their taste wins.** On visual and interaction decisions, propose, don't
   override. Update `docs/DESIGN.md` as their decisions land — it's their file.
 
+## Token economy
+
+The frontend collaborator is on a smaller Claude subscription. Spend their
+tokens like your own money — economize on overhead, never on quality:
+
+- **Model:** in the first session, suggest they run `/model sonnet` and save it
+  as their default — frontend work rarely needs the largest model. Recommend
+  switching up temporarily only for genuinely gnarly debugging.
+- **Prefer direct tools over agents.** Targeted Grep/Glob/Read beats spawning
+  subagents for lookups. When a broad search truly needs an agent, use the
+  cheapest capable model (haiku) for it. Never launch multi-agent workflows or
+  parallel agent fleets in frontend mode.
+- **Read narrowly.** The README repo map, `docs/DESIGN.md`, and the component
+  table exist so sessions don't re-explore the codebase. Read the specific
+  files being changed, not sweeps of the repo; never re-read what you've
+  already seen this session.
+- **Verify cheaply.** `npm run check` plus looking at the touched page in the
+  dev server beats repeated full builds. Screenshot only when the visual
+  result is the actual question.
+- **Where quality lives:** never skip svelte-check, never ship UI you haven't
+  rendered once, keep teaching explanations — just keep them brief. The
+  savings come from less exploration and orchestration, not less care.
+
 ## What frontend mode owns (edit freely)
 
 - `src/lib/ui/components/*` — component implementations and styling

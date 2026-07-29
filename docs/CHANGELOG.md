@@ -18,6 +18,9 @@ frontend collaborator pushing to the same repo):
 - `docs/modes/ADMIN.md` — full access + `backend` issue triage + vocabulary
   review duties
 - `.github/ISSUE_TEMPLATE/backend-request.md`; DECISIONS D10; README updated
+- Frontend mode: token-economy rules (collaborator is on a smaller
+  subscription — suggest `/model sonnet`, direct tools over subagents, narrow
+  reads, cheap verification; quality bars unchanged)
 
 **Next:** unchanged — Stage 0 unchecked boxes in ROADMAP.md.
 
